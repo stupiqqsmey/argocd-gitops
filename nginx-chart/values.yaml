@@ -1,0 +1,33 @@
+replicaCount: 4
+
+image:
+  repository: stupiqqsmey/reactjs-devop8
+  pullPolicy: Always
+  tag: "latest"
+
+nameOverride: "react"
+fullnameOverride: "react-argo"
+
+serviceAccount:
+  create: false
+  automount: false
+  annotations: {}
+  name: ""
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  className: "traefik"
+  annotations: {}
+  hosts:
+    - host: react-argo.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+autoscaling:
+  enabled: false
