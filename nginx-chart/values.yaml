@@ -2,7 +2,7 @@ replicaCount: 6
 image:
   repository: stupiqqsmey/reactjs-devop8
   pullPolicy: Always
-  tag: "v1.0.5-9bb187cef1cb"
+  tag: "v1.0.7-9bb187cef1cb"
 nameOverride: "react"
 fullnameOverride: "react-argo"
 serviceAccount:
