@@ -1,40 +1,31 @@
 replicaCount: 6
-
 image:
   repository: stupiqqsmey/reactjs-devop8
   pullPolicy: Always
-  tag: "latest"
-
+  tag: "v1.0.3-9bb187cef1cb"
 nameOverride: "react"
 fullnameOverride: "react-argo"
-
 serviceAccount:
   create: false
   automount: false
   annotations: {}
   name: ""
-
 service:
   type: ClusterIP
   port: 80
-
 ingress:
   enabled: true
   className: "traefik"
-
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
-
   hosts:
     - host: react-argo.lonhraksme.dev
       paths:
         - path: /
           pathType: Prefix
-
   tls:
     - secretName: react-argo-tls
       hosts:
         - react-argo.lonhraksme.dev
-
 autoscaling:
   enabled: false
